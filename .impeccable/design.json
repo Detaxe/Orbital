@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T18:52:54Z",
+  "title": "Design System: ORBITAL",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#07080b",
+        "tonalRamp": ["#07080b", "#14161c", "#242830", "#3c414c", "#5c6370", "#8b929e", "#c5c9d1", "#f3f4f6"]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#12110f",
+        "tonalRamp": ["#12110f", "#1e1c18", "#322e28", "#4a453c", "#6b6458", "#9a9284", "#d0c8ba", "#f6f1e8"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#f4f0e6",
+        "tonalRamp": ["#2a261f", "#403b32", "#5c564a", "#7d7668", "#a39b8c", "#c9c2b4", "#e4ddd0", "#f4f0e6"]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary",
+        "canonical": "#c9c3b6",
+        "tonalRamp": ["#2c2924", "#454139", "#615c52", "#827c70", "#a39c8e", "#c9c3b6", "#e4dfd6", "#f7f4ef"]
+      },
+      "lamp": {
+        "role": "primary",
+        "displayName": "Lamp",
+        "canonical": "#e8a85a",
+        "tonalRamp": ["#2c1c0c", "#4a3014", "#6e481c", "#9a6428", "#c4843c", "#e8a85a", "#f3d0a0", "#fbf3e6"]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Error",
+        "canonical": "#ffb4a8",
+        "tonalRamp": ["#3a1612", "#5c2822", "#8a4036", "#b85a4c", "#e08878", "#ffb4a8", "#ffd4cc", "#fff1ee"]
+      },
+      "selection-ink": {
+        "role": "neutral",
+        "displayName": "Selection ink",
+        "canonical": "#1a1208",
+        "tonalRamp": ["#1a1208", "#2e2214", "#46341e", "#624c2c", "#866840", "#b08c5c", "#d4bc96", "#f3e6d0"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "rgba(244, 240, 230, 0.18)",
+        "tonalRamp": ["#2a2824", "#3e3c36", "#56544c", "#726e64", "#948e82", "#b8b2a6", "#ddd8ce", "#f7f4ee"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The body or system being read." },
+      "title": { "displayName": "Title", "purpose": "A section inside a plate." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs, definitions, and controls." },
+      "label": { "displayName": "Label", "purpose": "The wordmark ORBITAL only." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "flight", "value": "1 - exp(-dt * 7)", "purpose": "Camera ease toward a body or back to the system." },
+      { "name": "plate", "value": "power2.out 0.45s", "purpose": "A reading plate rises into place. GSAP. Cut when reduced motion is set." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "An instrument control. Square, 44px tall, panel fill.",
+      "html": "<button class=\"ds-btn\">Catalog</button>",
+      "css": ".ds-btn { font-family: \"Atkinson Hyperlegible\", \"Segoe UI\", sans-serif; font-size: 1rem; color: #f4f0e6; background: rgba(18, 17, 15, 0.9); border: 1px solid rgba(244, 240, 230, 0.18); min-height: 44px; padding: 8px 12px; border-radius: 0; cursor: pointer; } .ds-btn:hover { border-color: #f4f0e6; } .ds-btn:focus-visible { outline: 2px solid #e8a85a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Current button",
+      "kind": "button",
+      "refersTo": "button-current",
+      "description": "The system or body that is current.",
+      "html": "<button class=\"ds-btn ds-btn-current\" aria-current=\"true\">Sol</button>",
+      "css": ".ds-btn { font-family: \"Atkinson Hyperlegible\", \"Segoe UI\", sans-serif; font-size: 1rem; color: #f4f0e6; background: rgba(18, 17, 15, 0.9); border: 1px solid rgba(244, 240, 230, 0.18); min-height: 44px; padding: 8px 12px; border-radius: 0; } .ds-btn-current { color: #e8a85a; border-color: #e8a85a; } .ds-btn:focus-visible { outline: 2px solid #e8a85a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A seed or a search, on the ground color.",
+      "html": "<label class=\"ds-field\">Seed<input value=\"vesper\" /></label>",
+      "css": ".ds-field { display: grid; gap: 4px; color: #c9c3b6; font-family: \"Atkinson Hyperlegible\", \"Segoe UI\", sans-serif; font-size: 1rem; } .ds-field input { color: #f4f0e6; background: #07080b; border: 1px solid rgba(244, 240, 230, 0.18); min-height: 44px; padding: 8px; border-radius: 0; font: inherit; } .ds-field input:focus-visible { outline: 2px solid #e8a85a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A reading, catalog, forge, or settings plate.",
+      "html": "<aside class=\"ds-plate\"><h1>Earth</h1><p>A temperate terrestrial planet.</p></aside>",
+      "css": ".ds-plate { background: rgba(18, 17, 15, 0.9); color: #f4f0e6; border: 1px solid rgba(244, 240, 230, 0.18); padding: 24px; border-radius: 0; font-family: \"Atkinson Hyperlegible\", \"Segoe UI\", sans-serif; } .ds-plate h1 { font-size: 2.25rem; line-height: 1.1; font-weight: 700; margin: 0 0 8px; } .ds-plate p { margin: 0; line-height: 1.45; }"
+    },
+    {
+      "name": "Wordmark",
+      "kind": "nav",
+      "refersTo": "button",
+      "description": "ORBITAL returns to the system overview.",
+      "html": "<button class=\"ds-word\">ORBITAL</button>",
+      "css": ".ds-word { font-family: \"Atkinson Hyperlegible\", \"Segoe UI\", sans-serif; font-size: 1rem; letter-spacing: 0.14em; color: #f4f0e6; background: transparent; border: 1px solid transparent; min-height: 44px; padding: 8px 0; border-radius: 0; } .ds-word:focus-visible { outline: 2px solid #e8a85a; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Open Dome",
+    "overview": "The room is the night. The visitor stands under an open observatory and the sky does the talking. Type is the color of paper, the current choice is a single lamp, and the panels are flat plates laid on the dark, not glass and not cards.\n\nDensity stays low. Controls sit in two strips, top and bottom, and a reading opens beside the body it describes. Motion is a flight or a short rise of that plate. Reduced motion cuts the flight ease, the boot fade, and the dust drift.",
+    "keyCharacteristics": [
+      "The sky occupies the viewport. Interface strips do not become a dashboard.",
+      "One lamp color marks the current system, the current body, and provenance words.",
+      "Corners are square. Depth is the scene, not a shadow.",
+      "Atkinson Hyperlegible is the only face, including the wordmark.",
+      "Published, interpretive, and synthetic are said in words, not in a color code alone."
+    ],
+    "rules": [
+      { "name": "The Lamp Rule", "body": "#e8a85a marks a current choice or a provenance word. It does not paint buttons, planets, or headings by default.", "section": "colors" },
+      { "name": "The One Face Rule", "body": "Do not introduce a second type family for numbers, labels, or code.", "section": "typography" },
+      { "name": "The Flat Plate Rule", "body": "Do not add a shadow, a blur, or a glow behind interface plates.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the sky visible when a plate is open.",
+      "Do say Observed, Interpretive, or Synthetic next to a figure.",
+      "Do use the lamp only for the current choice and for provenance words."
+    ],
+    "donts": [
+      "Don't put an eyebrow or a kicker above a heading.",
+      "Don't use emoji as icons, gradient text, or a purple-and-blue dashboard.",
+      "Don't blur the plate or give it a drop shadow.",
+      "Don't replace the sky with a still image."
+    ]
+  }
+}
