@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.local
+.impeccable/config.local.json
+.impeccable/live
+.impeccable/questions
+.impeccable/mocks
+.impeccable/review
+.vercel
+.vite
